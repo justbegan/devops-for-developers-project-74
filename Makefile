@@ -14,7 +14,7 @@ compose-down:
 ci:
 	cp -n .env.example .env
 	docker compose -p blog-test -f docker-compose.yml build app
-	docker compose -p blog-test -f docker-compose.yml up --no-build --pull never --abort-on-container-exit --exit-code-from app; \
+	docker compose -p blog-test -f docker-compose.yml up --no-build --abort-on-container-exit --exit-code-from app; \
 	code=$$?; \
 	docker compose -p blog-test -f docker-compose.yml down -v; \
 	exit $$code

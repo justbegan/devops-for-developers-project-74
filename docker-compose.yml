@@ -1,6 +1,7 @@
 services:
   app:
     image: burning31burning31/devops-for-developers-project-74
+    pull_policy: never
     build:
       context: .
       dockerfile: Dockerfile.production
