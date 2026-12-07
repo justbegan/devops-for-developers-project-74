@@ -12,9 +12,11 @@
 
 - Инструменты
 
-## Установка
+## Требования
 
-<!-- Опишите установку: клонирование, зависимости, переменные окружения -->
+Нужны Docker и Docker Compose версии 2. Команды вызываются как `docker compose`. Зависимости на хост ставить не нужно.
+
+## Установка и запуск
 
 ```bash
 git clone https://github.com/justbegan/devops-for-developers-project-74.git
@@ -23,9 +25,21 @@ make compose-setup
 docker compose up -d
 ```
 
-Сайт открывается на https://localhost
+`make compose-setup` копирует `.env.example` в `.env` и ставит зависимости внутри контейнера. Сайт открывается на https://localhost
 
-Образ на Docker Hub: `burning31burning31/devops-for-developers-project-74`
+Остановить контейнеры: `docker compose down`. Запустить снова: `docker compose up -d`
+
+## Тесты
+
+```bash
+make ci
+```
+
+Тесты собираются и запускаются внутри Docker в отдельном проекте Compose. База разработки при этом не меняется.
+
+## Образ
+
+Образ на Docker Hub: [burning31burning31/devops-for-developers-project-74](https://hub.docker.com/r/burning31burning31/devops-for-developers-project-74)
 
 У образа два тега: `latest` и полный номер коммита. По номеру коммита видно из каких исходников собран образ. Digest этого тега:
 
@@ -34,14 +48,6 @@ docker buildx imagetools inspect burning31burning31/devops-for-developers-projec
 ```
 
 Строка Digest совпадает со сводкой workflow push.
-
-## Использование
-
-```bash
-docker compose down
-docker compose up -d
-make ci
-```
 
 ---
 
